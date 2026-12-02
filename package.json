@@ -1,0 +1,20 @@
+{
+  "name": "gsafe-node",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "dev:backend": "npm run dev --workspace backend",
+    "dev:frontend": "npm run dev --workspace frontend",
+    "build": "npm run build --workspace frontend",
+    "start": "npm start --workspace backend",
+    "check-links": "node scripts/check-links.js",
+    "check-links:internal": "node scripts/check-links.js --internal-only"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
