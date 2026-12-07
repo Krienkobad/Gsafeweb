@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { SiteFooter, SiteHeader, SiteModals } from './components/SiteChrome.jsx';
 import './root.css';
@@ -44,10 +44,20 @@ function findPage(pathname, pages, jobs) {
   };
 }
 
+function hasSessionHint() {
+  return document.cookie.split(';').some((cookie) => cookie.trim() === 'gsafe_session_hint=1');
+}
+
 function App() {
   const [siteData, setSiteData] = useState(null);
   const [pathname, setPathname] = useState(window.location.pathname);
   const [error, setError] = useState(null);
+  const [sessionUser, setSessionUser] = useState(() => (
+    hasSessionHint() ? { authenticated: true } : null
+  ));
+  const [sessionChecked, setSessionChecked] = useState(false);
+  const [sessionError, setSessionError] = useState('');
+  const sessionChanged = useRef(false);
   const page = useMemo(
     () => siteData ? findPage(pathname, siteData.pages, siteData.jobs) : null,
     [pathname, siteData],
@@ -62,6 +72,51 @@ function App() {
       })
       .then(setSiteData)
       .catch(setError);
+  }, []);
+
+  useEffect(() => {
+    if (pathname !== '/login' || sessionUser) {
+      setSessionChecked(true);
+      return undefined;
+    }
+
+    let active = true;
+    setSessionChecked(false);
+
+    fetch('/api/v1/auth/me', { credentials: 'include' })
+      .then(async (response) => {
+        if (response.status === 401) return null;
+        if (!response.ok) throw new Error(`Session check failed (${response.status}).`);
+        const result = await response.json();
+        return result.user || null;
+      })
+      .then((user) => {
+        if (active && !sessionChanged.current) setSessionUser(user);
+      })
+      .catch((sessionFetchError) => {
+        console.error('Không thể kiểm tra phiên đăng nhập.', sessionFetchError);
+      })
+      .finally(() => {
+        if (active) setSessionChecked(true);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [pathname, sessionUser]);
+
+  useEffect(() => {
+    function onAuthenticated(event) {
+      sessionChanged.current = true;
+      setSessionError('');
+      setSessionUser(event.detail);
+      setSessionChecked(true);
+      window.history.replaceState({}, '', '/');
+      setPathname('/');
+    }
+
+    document.addEventListener('gsafe:authenticated', onAuthenticated);
+    return () => document.removeEventListener('gsafe:authenticated', onAuthenticated);
   }, []);
 
   useEffect(() => {
@@ -113,6 +168,29 @@ function App() {
     };
   }, [page, siteData]);
 
+  useEffect(() => {
+    if (!sessionChecked || !sessionUser || page?.view !== 'auth/login') return;
+
+    window.history.replaceState({}, '', '/');
+    setPathname('/');
+  }, [page, sessionChecked, sessionUser]);
+
+  async function logout() {
+    setSessionError('');
+    try {
+      const response = await fetch('/api/v1/auth/logout', {
+        method: 'POST',
+        credentials: 'include',
+      });
+      if (!response.ok) throw new Error(`Logout failed (${response.status}).`);
+      sessionChanged.current = true;
+      setSessionUser(null);
+    } catch (logoutError) {
+      console.error('Không thể đăng xuất.', logoutError);
+      setSessionError('Không thể đăng xuất. Vui lòng thử lại.');
+    }
+  }
+
   if (error) return <p role="alert">{error.message}</p>;
   if (!page || !siteData) return <p role="status">Đang tải GSafe…</p>;
   if (!Page) throw new Error(`Không tìm thấy component trang React: ${page.view}`);
@@ -120,7 +198,12 @@ function App() {
   return (
     <>
       <div id="homeBg"><div /></div>
-      <SiteHeader />
+      <SiteHeader
+        sessionUser={sessionUser}
+        sessionChecked={sessionChecked}
+        sessionError={sessionError}
+        onLogout={logout}
+      />
       <main id={page.view === 'home' ? 'page-home' : 'page-sub'} className="page">
         {/* Với /news/:slug, page.slug được truyền xuống component để gọi API chi tiết. */}
         <Page {...siteData} slug={page.slug} jobId={page.jobId} />

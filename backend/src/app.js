@@ -7,13 +7,17 @@ const newsApi = require('./routes/api/news');
 const swaggerUi = require('swagger-ui-express');
 const newsOpenApi = require('./docs/news-openapi');
 const path = require('path');
+const cookieParser = require('cookie-parser');
+const authApi = require('./routes/api/auth');
 
 const app = express();
 const production = process.argv.includes('--production') || process.env.NODE_ENV === 'production';
 
+app.use(express.json());
+app.use(cookieParser());
+app.use('/api/v1/auth', authApi);
 app.get('/api-docs.json', (req, res) => res.json(newsOpenApi));
 app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(newsOpenApi));
-
 // Gắn router tin tức dưới tiền tố chung. Ví dụ /api/v1/news/:slug
 // sẽ được chuyển tiếp tới routes/api/news.js.
 app.use('/api/v1/news', newsApi);

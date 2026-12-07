@@ -3,21 +3,21 @@
    ========================================================= */
 :root{
   /* --- Đã thay theo bảng màu mới (mã cũ ghi trong chú thích) --- */
-  --c-200:#00a350;          /* cũ #a6d9ff – chữ "Xem ngay" trên tin nổi bật */
-  --c-300:#007441;          /* cũ #4db3ff – icon liên hệ ở chân trang */
-  --c-400:#00673a;          /* cũ #008cf5 – viền dưới thẻ Đối tác */
-  --primary:#004331;        /* cũ #0066b3 – màu chủ đạo: nút, chữ nhấn, viền, icon */
-  --red-200:#e50000;        /* cũ #f1aeb5 – không dùng trên trang chủ */
-  --red-300:#c70000;        /* cũ #ea868f – viền dưới khung quy trình, thẻ đối tác */
-  --red-400:#9a040c;        /* cũ #e35d6a – dấu * trong Ghi chú */
-  --red-500:#a80000;        /* cũ #dc3545 – giá gói cước, bước 1 */
+  --c-200:#00a350;          /*  – chữ "Xem ngay" trên tin nổi bật */
+  --c-300:#007441;          /*  – icon liên hệ ở chân trang */
+  --c-400:#00673a;          /*  – viền dưới thẻ Đối tác */
+  --primary:#004331;        /*  – màu chủ đạo: nút, chữ nhấn, viền, icon */
+  --red-200:#e50000;        /*  – không dùng trên trang chủ */
+  --red-300:#c70000;        /*  – viền dưới khung quy trình, thẻ đối tác */
+  --red-400:#9a040c;        /*  – dấu * trong Ghi chú */
+  --red-500:#a80000;        /*  – giá gói cước, bước 1 */
   --price:var(--red-500);
-  /* --- Chưa thay (không có trong bảng màu bạn gửi) --- */
-  --primary-dark:#004331;   /* cũ #00528f – chữ nút "Đơn hàng đại lý", hover nút */
-  --bg-soft:#00a350;        /* cũ #e0f2fe – nền khối Gói cước, Đối tác, hover menu */
-  --icon-box:#e6f6ee;       /* cũ #e7f3ff – ô icon slider Dịch vụ (pha nhạt từ #00a350) */
-  --footer-bg:#00673a;      /* cũ #002948 – nền chân trang (đã chốt, không sửa) */
-  --footer-bg-2:#ffffff;    /* cũ #003d6b – dải logo chân trang */
+  /* --- Chưa thay --- */
+  --primary-dark:#004331;   /*  – chữ nút "Đơn hàng đại lý", hover nút */
+  --bg-soft:#00a350;        /*  – nền khối Gói cước, Đối tác, hover menu */
+  --icon-box:#e6f6ee;       /*  – ô icon slider Dịch vụ (pha nhạt từ #00a350) */
+  --footer-bg:#00673a;      /*  – nền chân trang (đã chốt, không sửa) */
+  --footer-bg-2:#ffffff;    /*  – dải logo chân trang */
   --text:#212529;
   --text-2:#495057;
   --muted:#6c757d;
@@ -65,13 +65,15 @@ header svg,
 .hd-right{display:flex;align-items:center;gap:22px}
 .icon-btn{display:flex;align-items:center;gap:4px;color:#333;font-size:15px}
 .icon-btn svg{width:20px;height:20px}
+header .session-logout{border:0;background:transparent;font:inherit;cursor:pointer}
 .burger{display:none}
 @media(max-width:920px){.nav{display:none}.burger{display:block;margin-left:auto}.hd-right .btn-line{display:none}}
 
 /* ---------- HERO ---------- */
 .hero{position:relative;overflow:hidden;border-radius:0 0 20px 20px;background:var(--primary)}
-.hero .track{display:flex;transition:transform .6s ease}
-.hero .track img{width:100%;flex:0 0 100%;aspect-ratio:1905/715;object-fit:cover}
+.hero .track{display:flex;transition:transform .6s ease;cursor:grab;touch-action:pan-y;user-select:none}
+.hero .track:active{cursor:grabbing}
+.hero .track img{width:100%;flex:0 0 100%;aspect-ratio:1905/715;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
 .arrow{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;background:#fff;border:0;display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.2)}
 .arrow svg{width:16px;height:16px}
 .hero .prev{left:16px}.hero .next{right:16px}
@@ -88,7 +90,7 @@ header svg,
 
 /* ---------- GÓI CƯỚC ---------- */
 .packages{background:var(--bg-soft);padding:56px 0 40px}
-.pk-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:84px;padding:0 60px}
+.pk-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:84px;padding:0 10px}
 @media(max-width:1200px){.pk-grid{grid-template-columns:repeat(2,1fr);padding:0}}
 @media(max-width:640px){.pk-grid{grid-template-columns:1fr}}
 .pk{background:#fff;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 2px 8px rgba(0,0,0,.04)}
@@ -504,7 +506,15 @@ body.auth-mode header,body.auth-mode footer,body.auth-mode .float{display:none}
 .auth .in button{position:absolute;right:8px;top:6px;border:0;background:none;color:var(--muted);cursor:pointer;width:20px;height:20px}
 .auth .forgot{text-align:right;font-size:12px;margin:-6px 0 18px}
 .auth .forgot a,.auth .alt a{color:var(--primary);font-weight:600}
-.auth .submit{width:100%;height:32px;border:0;border-radius:999px;background:var(--primary);color:#fff;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.auth .form-error{color:#b42318;font-size:12px;margin:-6px 0 14px}
+.auth .form-success{color:#067647;font-size:12px;margin:-6px 0 14px}
+.auth .field-error{color:#b42318;font-size:12px;line-height:1.4;margin:-14px 0 14px}
+.auth .in input[aria-invalid="true"]{border-color:#b42318}
+.auth .submit{width:100%;height:32px;border:0;border-radius:999px;background:var(--primary);color:#fff;font:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease}
+.auth .submit:not(:disabled):hover{background:var(--primary-dark);box-shadow:0 6px 14px rgba(0,67,49,.24);transform:translateY(-2px)}
+.auth .submit:not(:disabled):active{box-shadow:0 2px 6px rgba(0,67,49,.2);transform:translateY(0)}
+.auth .submit:disabled{opacity:.7;cursor:wait}
+@media(prefers-reduced-motion:reduce){.auth .submit{transition:none}}
 .auth .alt{text-align:center;font-size:12px;margin-top:26px}
 .auth .types{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:6px 0 24px}
 .auth .types label{display:flex;align-items:center;gap:8px;height:32px;border:1px solid var(--border);border-radius:8px;background:#fff;padding:0 12px;margin:0;font-size:13px;font-weight:600;cursor:pointer}
@@ -514,7 +524,7 @@ body.auth-mode header,body.auth-mode footer,body.auth-mode .float{display:none}
 .auth .pic img{width:100%;height:100%;object-fit:cover}
 @media(max-width:900px){.auth{grid-template-columns:1fr;padding:32px 16px}.auth .fm{justify-self:center;margin:0}.auth .pic{display:none}}
 
-.auth.white{background:#fff}
+.auth.white{background:transparent}
 
 /* ===== TRANG CHỦ: nền trắng, chữ #00673A (footer giữ nguyên) ===== */
 #page-home,header,.float,.modal{--primary:#00673a;--primary-dark:#00673a;--bg-soft:#ffffff;--icon-box:#ffffff;--c-200:#00673a}
@@ -539,7 +549,7 @@ header .dd a:hover,header .dd .grp:hover>span{background:#fff;color:#00673a}
 #homeBg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
 #homeBg{background:#eefcf5}
 #homeBg div{position:absolute;inset:-3%;background:url(/images/img-02-a6f9b5e5d4.jpg) right center/cover no-repeat;transition:transform .25s ease-out;will-change:transform}
-body.auth-mode #homeBg{display:none}
+body.auth-mode #homeBg{display:block}
 #page-home{--bg-soft:transparent}
 
 /* Banner mới tỉ lệ 2:1 */
@@ -550,8 +560,32 @@ body.auth-mode #homeBg{display:none}
 .hero-news h1 span{color:#00673a!important}/* Header không xuống dòng ở màn hình laptop */
 .nav>.item,.btn-solid,.btn-line,.icon-btn{white-space:nowrap}
 @media(max-width:1440px){header .container{padding:0 32px}}
-@media(min-width:921px) and (max-width:1800px){header .hd.container{padding:0 24px}.hd{gap:12px}.hd>.logo{flex:0 0 auto}.hd .logo img{height:48px;width:auto;max-width:none}.nav{flex:1 1 auto;min-width:0;justify-content:space-between;gap:8px;margin:0}.nav>.item{flex:0 0 auto;gap:4px;font-size:13px}.hd-right{flex:0 0 auto;gap:10px}.hd-right .btn-line{padding:6px 10px;font-size:13px}.hd-right .icon-btn{font-size:13px}.hd-right .icon-btn svg{width:18px;height:18px}.nav-actions>.btn-solid{padding:7px 10px;font-size:13px}}
-@media(min-width:921px) and (max-width:1200px){header .hd.container{padding:0 12px}.hd{gap:6px}.hd .logo img{height:40px;width:111px}.nav{gap:3px}.nav>.item{gap:3px;font-size:11px}.nav>.item>.mobile-menu-icon{display:none}.hd-right{gap:4px}.hd-right .btn-line{padding:5px 6px;font-size:11px}.hd-right .icon-btn{font-size:11px}.hd-right .icon-btn svg{width:16px;height:16px}.nav-actions>.btn-solid{padding:6px 7px;font-size:11px}}
+@media(min-width:921px) and (max-width:1800px){
+  header .hd.container{padding:0 24px}
+  .hd{gap:12px}
+  .hd>.logo{flex:0 0 auto}
+  .hd .logo img{height:48px;width:auto;max-width:none}
+  .nav{flex:1 1 auto;min-width:0;justify-content:space-between;gap:8px;margin:0}
+  .nav>.item{flex:0 0 auto;gap:4px;padding:0 8px;font-size:15px}
+  .hd-right{flex:0 0 auto;gap:10px}
+  .hd-right .btn-line{padding:6px 10px;font-size:15px}
+  .hd-right .icon-btn{font-size:15px}
+  .hd-right .icon-btn svg{width:18px;height:18px}
+  .nav-actions>.btn-solid{padding:7px 10px;font-size:15px}
+}
+@media(min-width:921px) and (max-width:1200px){
+  header .hd.container{padding:0 12px}
+  .hd{gap:6px}
+  .hd .logo img{height:40px;width:111px}
+  .nav{gap:3px}
+  .nav>.item{gap:3px;padding:0 3px;font-size:12px}
+  .nav>.item>.mobile-menu-icon{display:none}
+  .hd-right{gap:4px}
+  .hd-right .btn-line{padding:5px 6px;font-size:11px}
+  .hd-right .icon-btn{font-size:12px}
+  .hd-right .icon-btn svg{width:16px;height:16px}
+  .nav-actions>.btn-solid{padding:6px 7px;font-size:12px}
+}
 @media(min-width:921px) and (max-width:1000px){.hd-right>a[href="/login"]{font-size:0;gap:0}}
 @media(min-width:1801px){header .hd.container{padding-left:48px;padding-right:48px}}
 @media(min-width:921px){

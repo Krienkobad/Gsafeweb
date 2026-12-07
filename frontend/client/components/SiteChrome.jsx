@@ -130,7 +130,7 @@ function Logo({ ministry = false }) {
   );
 }
 
-export function SiteHeader() {
+export function SiteHeader({ sessionUser, sessionChecked, sessionError, onLogout }) {
   const [openMenu, setOpenMenu] = useState(null);
   const [openSubmenu, setOpenSubmenu] = useState(null);
   const [activeSupportMenu, setActiveSupportMenu] = useState('information');
@@ -201,18 +201,18 @@ export function SiteHeader() {
         <a className="logo" href="/"><Logo /></a>
         <nav className="nav">
           <div className={`item${openMenu === 'products' ? ' mobile-menu-open' : ''}`} onClick={() => toggleMenu('products')} aria-expanded={openMenu === 'products'}>
-            <MenuIcon type="products" /><span>Sản phẩm &amp; dịch vụ</span><Chevron />
+            <span>Sản phẩm &amp; dịch vụ</span><Chevron />
             <div className="dd" style={isMobileMenu ? { display: openMenu === 'products' ? 'block' : 'none' } : undefined} onClick={(event) => event.stopPropagation()}>
               <div className={`grp${openSubmenu === 'fire' ? ' mobile-submenu-open' : ''}`}><span onClick={(event) => { event.stopPropagation(); toggleSubmenu('fire'); }}><SubmenuIcon type="fire" /><b>Thiết bị PCCC</b><ForwardChevron /></span><div className="sub" style={isMobileMenu ? { display: openSubmenu === 'fire' ? 'block' : 'none' } : undefined}><a className="mobile-leaf-link" href="/products/fire_transmitter"><LeafMenuIcon type="transmitter" />Thiết bị truyền tin báo cháy</a><a className="mobile-leaf-link" href="/products/fire_alarm"><LeafMenuIcon type="alarm" />Bộ báo cháy liên gia</a><a className="mobile-leaf-link" href="/products/package"><LeafMenuIcon type="info" />Gói cước</a></div></div>
               <div className={`grp${openSubmenu === 'camera' ? ' mobile-submenu-open' : ''}`}><span onClick={(event) => { event.stopPropagation(); toggleSubmenu('camera'); }}><SubmenuIcon type="camera" /><b>Thiết bị Camera ATGT</b><ForwardChevron /></span><div className="sub" style={isMobileMenu ? { display: openSubmenu === 'camera' ? 'block' : 'none' } : undefined}><a className="mobile-leaf-link" href="/products/camera/traffic"><LeafMenuIcon type="camera" />Camera giao thông</a><a className="mobile-leaf-link" href="/products/camera/body"><LeafMenuIcon type="body" />Body Camera</a><a className="mobile-leaf-link" href="/products/camera/security"><LeafMenuIcon type="shield" />Camera An ninh</a></div></div>
             </div>
           </div>
           <div className={`item${openMenu === 'news' ? ' mobile-menu-open' : ''}`} onClick={() => toggleMenu('news')} aria-expanded={openMenu === 'news'}>
-            <MenuIcon type="news" /><span>Tin tức   &amp; Sự kiện</span><Chevron />
+            <span>Tin tức   &amp; Sự kiện</span><Chevron />
             <div className="dd" style={isMobileMenu ? { display: openMenu === 'news' ? 'block' : 'none' } : undefined} onClick={(event) => event.stopPropagation()}><a className="mobile-leaf-link" href="/tin-tuc"><LeafMenuIcon type="news" />Tin tức &amp; Sự kiện</a><a className="mobile-leaf-link" href="/luat-nghi-dinh"><LeafMenuIcon type="law" />Luật và nghị định</a><a className="mobile-leaf-link" href="/gioi-thieu"><LeafMenuIcon type="info" />Giới thiệu về Gsafe</a></div>
           </div>
           <div className={`item${openMenu === 'support' ? ' mobile-menu-open' : ''}`} onClick={() => toggleMenu('support')} aria-expanded={openMenu === 'support'}>
-            <MenuIcon type="support" /><span>Hỗ trợ</span><Chevron />
+            <span>Hỗ trợ</span><Chevron />
             <div className="dd support-dropdown" style={isMobileMenu ? { display: openMenu === 'support' ? 'block' : 'none' } : undefined} onClick={(event) => event.stopPropagation()}>
               <div className={`grp support-group${activeSupportMenu === 'information' ? ' active' : ''}${openSubmenu === 'information' ? ' mobile-submenu-open' : ''}`} onMouseEnter={() => setActiveSupportMenu('information')} onFocus={() => setActiveSupportMenu('information')}>
                 <span onClick={(event) => { event.stopPropagation(); setActiveSupportMenu('information'); toggleSubmenu('information'); }}><SubmenuIcon type="info" /><b>Hỗ trợ thông tin</b><ForwardChevron /></span>
@@ -251,7 +251,7 @@ export function SiteHeader() {
               </div>
             </div>
           </div>
-          <a className="item" href="/tuyen-dung"><MenuIcon type="careers" /><span>Tuyển dụng</span></a>
+          <a className="item" href="/tuyen-dung"><span>Tuyển dụng</span></a>
           <div className="nav-actions">
   <button className="btn-solid" data-quote>Nhận báo giá</button>
   <a className="btn-line" href="/purchase/agent"><span>Đơn hàng<br className="mobile-nav-break" />{' '}đại lý</span></a>
@@ -277,7 +277,19 @@ export function SiteHeader() {
               </div>
             )}
           </div>
-          <a className="icon-btn" href="/login"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="10" r="3" /><path d="M6.5 18.5c1.3-2 3.2-3 5.5-3s4.2 1 5.5 3" /></svg> Đăng nhập</a>
+          {!sessionChecked ? (
+            <span className="icon-btn" aria-hidden="true" />
+          ) : sessionUser ? (
+            <>
+              <button className="icon-btn session-logout" type="button" onClick={onLogout} aria-label="Đăng xuất">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="12" cy="8" r="4" /><path d="M4 21c1-4 4-6 8-6 2 0 3.7.6 5 1.7M19 16v6m-3-3h6" /></svg>
+                Đăng xuất
+              </button>
+              {sessionError && <span role="alert">{sessionError}</span>}
+            </>
+          ) : (
+            <a className="icon-btn" href="/login"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="10" r="3" /><path d="M6.5 18.5c1.3-2 3.2-3 5.5-3s4.2 1 5.5 3" /></svg> Đăng nhập</a>
+          )}
         </div>
       </div>
     </header>
