@@ -22,7 +22,7 @@ npm run dev:backend
 npm run dev:frontend
 ```
 
-The frontend is at `http://localhost:5173`; its `/api` requests are proxied to the backend at `http://localhost:3001`. To override the backend port, set `PORT` in `backend/.env` and set `API_PROXY_TARGET` for the frontend to the matching backend URL.
+The frontend is at `http://localhost:3000`; its `/api` requests are proxied to the backend at `http://localhost:3001`. To override the backend port, set `PORT` in `backend/.env` and set `API_PROXY_TARGET` for the frontend to the matching backend URL.
 
 ## Production
 

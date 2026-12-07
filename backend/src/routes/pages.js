@@ -5,7 +5,7 @@
   bodyClass : class của <body> (sub-mode, plain-mode, auth-mode)
 */
 module.exports = [
-  { path: '/', view: 'home', title: 'GSafe – Hệ thống truyền tin báo cháy', scripts: ['/js/home.js?v=20261202-partner-gap-v1'] },
+  { path: '/', view: 'home', title: 'GSafe – Hệ thống truyền tin báo cháy', scripts: ['/js/home.js?v=20261207-seamless-drag-v2'] },
   { path: '/products/fire_transmitter', view: 'products/fire-transmitter/index', title: 'GSafe', bodyClass: 'sub-mode plain-mode' },
   { path: '/products/fire_transmitter/7', view: 'products/fire-transmitter/g6', title: 'GSafe', bodyClass: 'sub-mode plain-mode' },
   { path: '/products/fire_alarm', view: 'products/fire-alarm', title: 'GSafe', bodyClass: 'sub-mode plain-mode' },

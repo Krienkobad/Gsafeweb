@@ -2,7 +2,8 @@ const { defineConfig } = require('vite');
 
 module.exports = defineConfig({
   server: {
-    port: 5173,
+    host: 'localhost',
+    port: 3000,
     strictPort: true,
     proxy: {
       '/api': {

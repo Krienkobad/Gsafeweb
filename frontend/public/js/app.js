@@ -22,11 +22,11 @@ document.addEventListener('gsafe:page-rendered',()=>{
  document.querySelectorAll('[data-open-modal]').forEach(el=>setTimeout(()=>openModal(el.dataset.openModal),50))
 });
 
-// Nền trang chủ di chuyển theo chuột
+// Nền trang di chuyển theo chuột
 document.addEventListener('mousemove',e=>{
  const l=document.querySelector('#homeBg div');
  const canMoveBackground=!document.body.classList.contains('plain-mode')||document.body.classList.contains('policy-mode');
- if(l&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!document.body.classList.contains('auth-mode')&&canMoveBackground){
+ if(l&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&canMoveBackground){
   const x=(e.clientX/innerWidth-.5)*-2,y=(e.clientY/innerHeight-.5)*-2;
   l.style.transform=`translate(${x}%,${y}%)`
  }
